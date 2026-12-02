@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
+  <meta name="theme-color" content="#08080a">
   <meta name="description" content="Discover TinVin AI and TinVin Social. One brand, two powerful platforms.">
   <title>TinVin — AI & Social</title>
 
@@ -16,11 +15,47 @@
     }
 
     :root {
-      --bg: #080d1b;
+      --bg: #08080a;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-2: rgba(255, 255, 255, 0.08);
+      --border: rgba(233, 189, 99, 0.18);
       --gold: #e9bd63;
+      --gold-soft: rgba(233, 189, 99, 0.14);
       --blue: #51b8ff;
-      --text: #f5f7ff;
-      --muted: #9ba8c0;
+      --text: #f6f3ea;
+      --muted: #a69f90;
+      --modal-bg: #12110e;
+      --overlay: rgba(0, 0, 0, 0.78);
+    }
+
+    html[data-theme="light"] {
+      --bg: #faf6ed;
+      --surface: rgba(255, 253, 248, 0.85);
+      --surface-2: rgba(233, 189, 99, 0.12);
+      --border: rgba(182, 134, 42, 0.24);
+      --gold: #c89228;
+      --gold-soft: rgba(200, 146, 40, 0.12);
+      --blue: #1d8fe1;
+      --text: #1a1712;
+      --muted: #675e4f;
+      --modal-bg: #fffdf8;
+      --overlay: rgba(26, 23, 18, 0.55);
+    }
+
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme="dark"]) {
+        --bg: #faf6ed;
+        --surface: rgba(255, 253, 248, 0.85);
+        --surface-2: rgba(233, 189, 99, 0.12);
+        --border: rgba(182, 134, 42, 0.24);
+        --gold: #c89228;
+        --gold-soft: rgba(200, 146, 40, 0.12);
+        --blue: #1d8fe1;
+        --text: #1a1712;
+        --muted: #675e4f;
+        --modal-bg: #fffdf8;
+        --overlay: rgba(26, 23, 18, 0.55);
+      }
     }
 
     body {
@@ -28,10 +63,11 @@
       color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
       background:
-        radial-gradient(ellipse at 15% 10%, #15315a 0%, transparent 40%),
-        radial-gradient(ellipse at 90% 80%, #192447 0%, transparent 42%),
+        radial-gradient(ellipse at 15% 10%, var(--gold-soft) 0%, transparent 42%),
+        radial-gradient(ellipse at 88% 82%, var(--gold-soft) 0%, transparent 45%),
         var(--bg);
       overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     a { text-decoration: none; color: inherit; }
@@ -40,10 +76,11 @@
       width: 100%;
       max-width: 1200px;
       margin: auto;
-      padding: 26px 24px;
+      padding: 24px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .logo {
@@ -54,38 +91,61 @@
 
     .logo span { color: var(--gold); }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .nav-tag {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 2px;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .hero {
       text-align: center;
-      padding: 105px 20px 65px;
+      padding: 90px 20px 60px;
     }
 
     .eyebrow {
       display: inline-block;
       padding: 9px 17px;
-      border: 1px solid #ffffff20;
+      border: 1px solid var(--border);
       border-radius: 50px;
       color: var(--gold);
-      background: #ffffff08;
+      background: var(--surface);
       font-size: 11px;
       letter-spacing: 3px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     h1 {
-      font-size: clamp(48px, 9vw, 88px);
+      font-size: clamp(46px, 9vw, 86px);
       line-height: 1.05;
-      letter-spacing: -5px;
+      letter-spacing: -4px;
       font-weight: 900;
     }
 
     h1 span {
-      background: linear-gradient(110deg, #ffffff, #e9bd63);
+      background: linear-gradient(110deg, var(--text), var(--gold));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -94,14 +154,14 @@
     .hero p {
       color: var(--muted);
       max-width: 520px;
-      margin: 25px auto 0;
+      margin: 24px auto 0;
       line-height: 1.8;
       font-size: 16px;
     }
 
     .products {
       max-width: 950px;
-      margin: 20px auto 100px;
+      margin: 20px auto 90px;
       padding: 0 22px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -110,56 +170,39 @@
 
     .product {
       position: relative;
-      min-height: 330px;
+      min-height: 320px;
       padding: 34px;
-      border: 1px solid #ffffff18;
-      border-radius: 27px;
-      background: linear-gradient(145deg, #ffffff12, #ffffff04);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       overflow: hidden;
-      transition: .3s ease;
+      transition: 0.3s ease;
     }
 
     .product:hover {
-      transform: translateY(-8px);
-      border-color: #e9bd6370;
-      box-shadow: 0 20px 60px #0005;
+      transform: translateY(-6px);
+      border-color: var(--gold);
     }
-
-    .product::after {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      right: -65px;
-      top: -65px;
-      border-radius: 50%;
-      background: var(--glow);
-      filter: blur(70px);
-      opacity: .3;
-      pointer-events: none;
-    }
-
-    .ai { --glow: #51b8ff; }
-    .social { --glow: #e9bd63; }
 
     .icon {
-      width: 65px;
-      height: 65px;
-      border-radius: 20px;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
       display: grid;
       place-items: center;
-      font-size: 29px;
-      background: #ffffff12;
-      border: 1px solid #ffffff18;
-      margin-bottom: 27px;
+      font-size: 28px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      margin-bottom: 24px;
     }
 
     .product h2 {
-      font-size: 29px;
-      margin-bottom: 13px;
-      letter-spacing: -.8px;
+      font-size: 28px;
+      margin-bottom: 12px;
+      letter-spacing: -0.6px;
     }
 
     .product p {
@@ -167,49 +210,118 @@
       line-height: 1.7;
       font-size: 14px;
       min-height: 48px;
-      margin-bottom: 27px;
+      margin-bottom: 26px;
     }
 
     .open {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 13px 21px;
+      gap: 10px;
+      padding: 12px 20px;
       border-radius: 12px;
-      background: #ffffff12;
-      border: 1px solid #ffffff25;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       font-weight: 700;
       font-size: 13px;
-      transition: .2s;
+      transition: 0.2s;
     }
 
     .ai .open:hover {
       background: var(--blue);
-      color: #07101e;
+      border-color: var(--blue);
+      color: #ffffff;
     }
 
     .social .open:hover {
       background: var(--gold);
-      color: #17120a;
+      border-color: var(--gold);
+      color: #14110a;
     }
 
-    .arrow { font-size: 19px; }
+    .arrow { font-size: 18px; }
 
     footer {
-      border-top: 1px solid #ffffff12;
+      border-top: 1px solid var(--border);
       text-align: center;
       padding: 28px 15px;
-      color: #748198;
+      color: var(--muted);
       font-size: 12px;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
+    }
+
+    .footer-links {
+      margin-top: 10px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .doc-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 9999;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .doc-modal.active { display: flex; }
+
+    .doc-card {
+      background: var(--modal-bg);
+      color: var(--text);
+      max-width: 560px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      position: relative;
+      text-align: left;
+    }
+
+    .doc-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .doc-card h3 {
+      margin-bottom: 12px;
+      font-size: 20px;
+      color: var(--gold);
+      padding-right: 36px;
+    }
+
+    .doc-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+      white-space: pre-line;
     }
 
     @media (max-width: 650px) {
-      .hero { padding-top: 75px; }
-      h1 { letter-spacing: -3px; }
+      .hero { padding-top: 70px; }
+      h1 { letter-spacing: -2.5px; }
       .products { grid-template-columns: 1fr; }
-      .product { min-height: 290px; }
-      .nav-tag { font-size: 10px; }
+      .product { min-height: 280px; }
+      .nav-tag { display: none; }
     }
   </style>
 </head>
@@ -217,7 +329,10 @@
 <body>
   <header class="navbar">
     <a href="/" class="logo">Tin<span>Vin</span></a>
-    <div class="nav-tag">AI & SOCIAL PLATFORM</div>
+    <div class="nav-right">
+      <div class="nav-tag">AI & SOCIAL PLATFORM</div>
+      <button type="button" id="themeToggle" class="theme-btn" onclick="toggleTheme()">Theme</button>
+    </div>
   </header>
 
   <main>
@@ -259,7 +374,73 @@
   </main>
 
   <footer>
-    © 2026 TINVIN. ALL RIGHTS RESERVED.
+    <div>© 2026 TINVIN. ALL RIGHTS RESERVED.</div>
+    <div class="footer-links">
+      <a href="#privacy" onclick="openDoc('privacy'); return false;">Privacy Policy</a>
+      <a href="#terms" onclick="openDoc('terms'); return false;">Terms &amp; Conditions</a>
+      <a href="#refund" onclick="openDoc('refund'); return false;">Refund Policy</a>
+      <a href="mailto:support@tin-vin.com">support@tin-vin.com</a>
+    </div>
   </footer>
+
+  <div id="docModal" class="doc-modal" onclick="if(event.target===this) closeDoc();">
+    <div class="doc-card">
+      <button type="button" class="doc-close" onclick="closeDoc();" aria-label="Close">✕</button>
+      <h3 id="docTitle"></h3>
+      <p id="docBody"></p>
+    </div>
+  </div>
+
+  <script>
+    const tinvinDocs = {
+      privacy: {
+        title: "Privacy Policy — TinVin",
+        body: "TinVin (TinVin AI and TinVin Social) respects your privacy. We collect only the basic account, usage, or contact details needed to operate, secure, and improve our services. We do not sell personal user data to third parties. For privacy questions or data requests, contact support@tin-vin.com."
+      },
+      terms: {
+        title: "Terms & Conditions — TinVin",
+        body: "By accessing or using TinVin, you agree to use our AI and social services lawfully and responsibly. You are responsible for maintaining the security of your account and for activity under it. Digital features, subscriptions, and community spaces must not be abused or used for unlawful or harmful activities."
+      },
+      refund: {
+        title: "Refund Policy — TinVin",
+        body: "Because TinVin provides digital services and subscriptions, completed payments are generally non-refundable once activated or used. If you experience duplicate billing or a technical billing issue on our side, contact support@tin-vin.com within 7 days with your payment details for review."
+      }
+    };
+
+    function getActiveTheme() {
+      const saved = localStorage.getItem("tinvin_theme");
+      if (saved === "dark" || saved === "light") return saved;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggle");
+      if (btn) {
+        btn.textContent = theme === "light" ? "Dark Mode" : "Light Mode";
+      }
+    }
+
+    function toggleTheme() {
+      const current = getActiveTheme();
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("tinvin_theme", next);
+      applyTheme(next);
+    }
+
+    applyTheme(getActiveTheme());
+
+    function openDoc(key) {
+      const item = tinvinDocs[key];
+      if (!item) return;
+      document.getElementById("docTitle").textContent = item.title;
+      document.getElementById("docBody").textContent = item.body;
+      document.getElementById("docModal").classList.add("active");
+    }
+
+    function closeDoc() {
+      document.getElementById("docModal").classList.remove("active");
+    }
+  </script>
 </body>
 </html>
