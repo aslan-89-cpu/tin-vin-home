@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08080a">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Discover TinVin AI and TinVin Social. One brand, two powerful platforms.">
   <title>TinVin — AI & Social</title>
 
@@ -15,47 +15,18 @@
     }
 
     :root {
-      --bg: #08080a;
-      --surface: rgba(255, 255, 255, 0.045);
-      --surface-2: rgba(255, 255, 255, 0.08);
-      --border: rgba(233, 189, 99, 0.18);
-      --gold: #e9bd63;
-      --gold-soft: rgba(233, 189, 99, 0.14);
-      --blue: #51b8ff;
-      --text: #f6f3ea;
-      --muted: #a69f90;
-      --modal-bg: #12110e;
-      --overlay: rgba(0, 0, 0, 0.78);
-    }
-
-    html[data-theme="light"] {
-      --bg: #faf6ed;
-      --surface: rgba(255, 253, 248, 0.85);
-      --surface-2: rgba(233, 189, 99, 0.12);
-      --border: rgba(182, 134, 42, 0.24);
-      --gold: #c89228;
-      --gold-soft: rgba(200, 146, 40, 0.12);
-      --blue: #1d8fe1;
-      --text: #1a1712;
-      --muted: #675e4f;
-      --modal-bg: #fffdf8;
-      --overlay: rgba(26, 23, 18, 0.55);
-    }
-
-    @media (prefers-color-scheme: light) {
-      html:not([data-theme="dark"]) {
-        --bg: #faf6ed;
-        --surface: rgba(255, 253, 248, 0.85);
-        --surface-2: rgba(233, 189, 99, 0.12);
-        --border: rgba(182, 134, 42, 0.24);
-        --gold: #c89228;
-        --gold-soft: rgba(200, 146, 40, 0.12);
-        --blue: #1d8fe1;
-        --text: #1a1712;
-        --muted: #675e4f;
-        --modal-bg: #fffdf8;
-        --overlay: rgba(26, 23, 18, 0.55);
-      }
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0a0906;
+      --surface-2: rgba(212, 175, 55, 0.09);
+      --border: rgba(212, 175, 55, 0.32);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.08);
+      --gold-grad: linear-gradient(135deg, #e6c46e, #d4af37 50%, #9a7418);
+      --text: #f7f5f0;
+      --muted: #9c978a;
+      --modal-bg: #0d0b07;
+      --overlay: rgba(0, 0, 0, 0.82);
     }
 
     body {
@@ -89,7 +60,12 @@
       letter-spacing: -1.5px;
     }
 
-    .logo span { color: var(--gold); }
+    .logo span {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
     .nav-right {
       display: flex;
@@ -101,23 +77,6 @@
       color: var(--muted);
       font-size: 12px;
       letter-spacing: 2px;
-    }
-
-    .theme-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
     }
 
     .hero {
@@ -145,7 +104,7 @@
     }
 
     h1 span {
-      background: linear-gradient(110deg, var(--text), var(--gold));
+      background: linear-gradient(110deg, #f3dc93, #d4af37 55%, #a67c1a);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -187,15 +146,14 @@
     }
 
     .icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      background: var(--surface-2);
+      display: block;
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: #000000;
       border: 1px solid var(--border);
-      color: var(--gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+      object-fit: cover;
       margin-bottom: 24px;
     }
 
@@ -226,14 +184,8 @@
       transition: 0.2s;
     }
 
-    .ai .open:hover {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #ffffff;
-    }
-
-    .social .open:hover {
-      background: var(--gold);
+    .open:hover {
+      background: var(--gold-grad);
       border-color: var(--gold);
       color: #14110a;
     }
@@ -331,7 +283,6 @@
     <a href="/" class="logo">Tin<span>Vin</span></a>
     <div class="nav-right">
       <div class="nav-tag">AI & SOCIAL PLATFORM</div>
-      <button type="button" id="themeToggle" class="theme-btn" onclick="toggleTheme()">Theme</button>
     </div>
   </header>
 
@@ -348,7 +299,7 @@
 
     <section class="products">
       <article class="product ai">
-        <div class="icon">✦</div>
+        <img class="icon" src="tinvin-logo.png" width="76" height="76" alt="TinVin AI logo">
         <h2>TinVin AI</h2>
         <p>
           Your intelligent AI workspace.
@@ -360,7 +311,7 @@
       </article>
 
       <article class="product social">
-        <div class="icon">◎</div>
+        <img class="icon" src="tinvin-logo.png" width="76" height="76" alt="TinVin Social logo">
         <h2>TinVin Social</h2>
         <p>
           Connect with the world.
@@ -406,29 +357,6 @@
         body: "Because TinVin provides digital services and subscriptions, completed payments are generally non-refundable once activated or used. If you experience duplicate billing or a technical billing issue on our side, contact support@tin-vin.com within 7 days with your payment details for review."
       }
     };
-
-    function getActiveTheme() {
-      const saved = localStorage.getItem("tinvin_theme");
-      if (saved === "dark" || saved === "light") return saved;
-      return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    }
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      const btn = document.getElementById("themeToggle");
-      if (btn) {
-        btn.textContent = theme === "light" ? "Dark Mode" : "Light Mode";
-      }
-    }
-
-    function toggleTheme() {
-      const current = getActiveTheme();
-      const next = current === "dark" ? "light" : "dark";
-      localStorage.setItem("tinvin_theme", next);
-      applyTheme(next);
-    }
-
-    applyTheme(getActiveTheme());
 
     function openDoc(key) {
       const item = tinvinDocs[key];
